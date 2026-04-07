@@ -1,0 +1,36 @@
+<body>
+    <header>
+        <img src="logo.png" alt="Letterboxd">
+        <nav>
+            <ul>
+                <li><a href="/films">FILMS</a></li>
+                </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero">
+            <h1>Track films you’ve watched...</h1>
+            <a href="/signup" class="btn">Get started</a>
+        </section>
+
+        <section id="features">
+            <h2>LETTERBOXD LETS YOU...</h2>
+            <div class="grid">
+                <article>
+                    <h3>Keep track</h3>
+                    <p>Keep track of every film you've ever watched...</p>
+                </article>
+                </div>
+        </section>
+
+        <section id="reviews">
+            <h2>POPULAR REVIEWS THIS WEEK</h2>
+            <article>
+                <h3>Project Hail Mary</h3>
+                <time datetime="2026">2026</time>
+                <p>Ryan Gosling's on a mission...</p>
+            </article>
+        </section>
+    </main>
+</body>

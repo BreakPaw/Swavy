@@ -1,0 +1,768 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    outline: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+/* 
+*, *::before, *::after {
+    box-sizing: inherit;
+} */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    /* background-color: #14181c; */
+    /* background-color: #000000; */
+    background-color: #4a0404;
+    color: #ffffff;
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1100px; /* Lebar maksimal konten agar tidak meluber di monitor lebar */
+    margin: 0 auto;    /* Trik sakti untuk naruh kotak ini di tengah-tengah layar */
+    padding: 0 40px   ;/* Gap aman di kiri-kanan agar tidak nempel kaca di HP */
+}
+
+.hero-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 100vh; /* Memenuhi satu layar penuh */
+  background-image: url('/assets/bg-1.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Membuat overlay gelap agar teks di header & hero terbaca */
+.hero-wrapper::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  /* background: rgba(0, 0, 0, 0.4); */
+  background: linear-gradient(
+    to bottom, 
+    rgba(0, 0, 0, 0.6) 0%,   /* Atas: agak gelap */
+    rgba(0, 0, 0, 0.2) 50%,  /* Tengah: lebih terang */
+    #4a0404 100%             /* Bawah: warna marun kamu */
+  );
+  z-index: 1;
+}
+
+header {
+  position: relative;
+  z-index: 10; /* Di atas overlay */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 50px;
+  background: transparent; /* Membuat header tembus pandang */
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10; 
+  display: flex;
+  flex-direction: column;
+  justify-content:flex-end;
+  align-items: center;
+  height: calc(100vh - 80px); 
+  text-align: center;
+  padding-bottom: 50px;
+}
+
+
+
+h2 {
+  /* font-family: 'Syne', sans-serif;  */
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: 2rem; 
+  letter-spacing: -1.5px; 
+  line-height: 1.1;
+  text-transform: none; 
+  color: white;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.3); 
+}
+
+
+header nav {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600; 
+  font-size: 1rem; 
+  letter-spacing: 0.5px; 
+  text-transform: uppercase; 
+}
+
+.logo-hero {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo-hero img {
+  width: 2rem;
+  height: 2.5rem;
+}
+
+.logo-hero h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  font-family: 'Inter', sans-serif;
+}
+
+ul {
+  display: flex;
+  gap: 1rem;
+  margin: 0 3rem;
+}
+
+
+a {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+ul, ol {
+    list-style: none;
+}
+
+
+button, input, textarea {
+    font-family: inherit;
+    background: none;
+    border: none;
+}
+
+.start {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.start button {
+  font-family: 'Inter', sans-serif;
+  color: white;
+  font-weight: 700;
+  font-size: 1.2rem;
+  background-color: #00AC1C;
+  padding: 12px 24px;
+  border-radius: 4px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: all 0.3 ease;
+  animation: pulse-glow 2s infinite;
+}
+
+.start button:hover {
+  
+  /* background-color: #01ff62; 
+  box-shadow: 0 0 20px rgba(0, 224, 84, 0.6), 
+              0 0 40px rgba(0, 224, 84, 0.3); */
+  animation: none;
+  background-color: #01ff62;
+  box-shadow: 0 0 20px rgba(0, 224, 84, 0.6);
+}
+
+.start-subtext {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  font-size: 15px; 
+  font-weight: 400; 
+  color: #9ab; 
+  
+  margin-top: 2rem; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px; 
+}
+
+.start-subtext i {
+  color: #9ab;
+  font-size: 18px;
+}
+
+
+
+.poster-grid {
+  display: grid;
+  /* Membuat kolom otomatis yang lebarnya minimal 150px */
+  /* grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); */
+  grid-template-columns: repeat(auto-fit,minmax(120px, 150px));
+  /* justify-content: center; */
+  justify-content: space-between;
+  /* gap: 14px; */
+  padding: 40px 0;
+  width: 100%;
+}
+
+.poster-item img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1.5px solid rgba(255,255,255,0.6);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  /* transition: transform 1s; */
+  cursor: pointer;
+}
+
+.poster-item img:hover {
+  border: 3px solid #00e054;
+  /* border-color: #00e054; */
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 kolom sama rata */
+  gap: 10px;
+  margin-bottom: 4rem;
+}
+
+/* Untuk tampilan kotak abu-abu di gambar */
+.feature-item {
+  /* background-color: #445566; */
+  /* background-color: rgba(0, 0, 0, 0.3); */
+  background-color: rgba(30, 0, 0, 0.5);
+  /* border: 1px solid rgba(255, 255, 255, 0.08); */
+  border: 1px solid rgba(229, 211, 146, 0.2);
+  padding: 20px;
+  border-radius: 8px;
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+  transition: all 0.3s ease;
+}
+
+.feature-item:hover {
+  background-color: var(--hover-color);
+  /* background-color: rgba(0, 0, 0, 0.5); */
+  border-color: #E2B4BD;
+  transform: translateY(-2px);
+}
+
+.feature-item:hover .feature-icon i {
+  color: whitesmoke; /* Ikon ikut berubah warnanya saat di-hover */
+}
+
+.feature-icon i {
+  /* color: #E5D392; */
+  color: #d1b8b8;
+  font-size: 30px; /* Ukuran ikon diperbesar */
+  width: 40px;    /* Lebar tetap agar teks di sampingnya sejajar */
+  text-align: center;
+}
+
+.feature-text p {
+  /* color: #9ab;
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 0; */
+  /* color: #d1b8b8; */
+  color: #F5F5F5;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+h3.section-title {
+  color: #e7e5e1;
+  letter-spacing: -1px;
+  font-family: 'Syne', sans-serif;
+  margin-bottom: 1rem;
+}
+
+.reviewed-header {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #b4b0b0;
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+  color: #9ab;
+  text-transform: uppercase;
+}
+
+.label {
+  font-size: 1rem;
+}
+
+.count {
+  font-size: 11px;
+}
+
+.poster-strip {
+  display: flex;
+  gap: 2px; /* Jarak antar poster sangat rapat di bagian ini */
+  justify-content: space-between;
+  margin-bottom: 2.5rem;
+}
+
+.mini-poster img {
+  width: 100%; /* Dia akan mengecil otomatis mengikuti ruang flex */
+  max-width: 80px; /* Ukuran maksimal agar tidak kebesaran */
+  height: auto;
+  border-radius: 2px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.poster-headline {
+  text-align: center;
+}
+
+.cta-main {
+  /* Pakai font Inter atau Outfit yang tadi kita bahas */
+  font-family: 'Inter', sans-serif;
+  font-weight: 200; /* Kuncinya di sini: Tipis banget */
+  font-size: 1.8rem;
+  color: #ffffff;
+  margin-bottom: 13px;
+  letter-spacing: -0.5px;
+}
+
+.cta-sub {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.1rem;
+  color: #9ab; /* Abu-abu kebiruan khas Letterboxd */
+  font-weight: 500;
+}
+
+.cta-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.cta-link:hover {
+  color: #7585b9; /* Berubah jadi hijau neon saat hover */
+}
+
+.main-content-split {
+  display: grid;
+  grid-template-columns: 3fr 1fr; /* Kolom kiri lebih lebar */
+  gap: 80px;
+  margin-top: 3rem;
+}
+
+.review-card {
+  display: flex; /* Gambar dan konten teks berjejer horizontal */
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid #b4b0b0;
+}
+
+.review-card img {
+  max-width: 80px;
+  max-height: 120px;
+  border-radius: 2px;
+  border: 2px solid rgba(223, 203, 117, 0.6);
+}
+
+.review-info {
+  display: flex;
+  flex-direction: column; /* Teks, rating, dan likes berjejer vertikal */
+  gap: 8px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #b4b0b0;
+  align-items: center;
+}
+
+.section-header a {
+  font-size: 11px;
+  font-weight: 200;
+  color: #9ab;
+}
+
+.user-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-meta img {
+  max-width: 30px;
+  height: auto;
+  border-radius: 50%;
+}
+
+.lists-card {
+  margin: 1rem 0;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.4;
+}
+
+.lists-card img {
+  width: 100%;
+  max-height: 110px;
+  border: 2px solid #706d6d;
+  border-radius: 4px;
+  object-fit: fill;
+}
+
+.source-list {
+  display: flex;
+  /* align-items: center; */
+  gap: 10px;
+}
+
+.source-list-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+
+.source-list-author {
+  font-size: 14px;
+  font-weight: 600;
+  color: #dedbdb;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.source-list img {
+  max-width: 25px;
+  height: 25px;
+  border-radius: 50%;
+}
+
+.stats-bar {
+  font-size: 13px;
+  font-weight: 400;
+  color: #99aabb;
+  display: flex;
+  gap: 12px;
+}
+
+.reviewers-list {
+  max-width: 400px; /* Sesuaikan dengan lebar sidebar kamu */
+}
+
+.section-header-review {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #b4b0b0;
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+}
+
+.section-header-review .title {
+  font-size: 12px;
+  font-weight: bold;
+  color: #9ab;
+  letter-spacing: 1px;
+}
+
+.reviewer-item {
+  display: flex;
+  align-items: center; /* Foto dan teks sejajar tengah secara vertikal */
+  padding: 12px 0;
+  border-bottom: 1px solid #b4b0b0;
+  gap: 15px;
+}
+
+.avatar, .avatar-placeholder {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%; /* Membuat foto jadi bulat sempurna */
+  object-fit: cover;
+}
+
+.avatar-placeholder {
+  background-color: #00e054; /* Warna hijau khas Karsten di gambar */
+}
+
+.username {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+}
+
+.stats {
+  font-size: 14px;
+  color: #899aa9;
+  margin: 4px 0 0 0;
+}
+
+.main-footer {
+  background-color: #330603; /* Abu-abu gelap khas Letterboxd */
+  padding: 40px 0;
+  margin-top: 50px;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between; /* Navigasi di kiri, sosmed di kanan */
+  align-items: center;
+  flex-wrap: wrap; /* Agar aman saat dibuka di HP */
+  gap: 20px;
+}
+
+.footer-nav {
+  display: flex;
+  gap: 15px;
+}
+
+.footer-nav a {
+  color: #9ab;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  transition: color 0.3s;
+}
+
+.footer-nav a:hover {
+  color: #ffffff;
+}
+
+.footer-social {
+  display: flex;
+  gap: 15px;
+  font-size: 20px;
+  color: #9ab;
+}
+
+.footer-social i:hover {
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.footer-bottom {
+  margin-top: 20px;
+  border-top: 1px solid #444; /* Garis tipis pemisah */
+  padding-top: 20px;
+  font-size: 12px;
+  color: #677; /* Warna teks lebih redup untuk copyright */
+}
+
+.footer-bottom a {
+  color: #9ab;
+  text-decoration: none;
+  border-bottom: 1px solid #444;
+}
+
+/* Latar belakang gelap saat modal muncul */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Kotak Modal */
+.modal-content {
+  background-color: #445566; /* Biru keabuan Letterboxd */
+  width: 100%;
+  max-width: 450px;
+  padding: 30px;
+  border-radius: 6px;
+  position: relative;
+}
+
+.modal-header h3 {
+  font-size: 14px;
+  color: #9ab;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+}
+
+/* Styling Input */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+.input-group label {
+  color: #fff;
+  font-size: 13px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.input-group input {
+  background-color: #ccddee; /* Warna biru pucat input */
+  border: none;
+  padding: 10px;
+  border-radius: 3px;
+  font-size: 16px;
+}
+
+/* Checkbox Section */
+.checkbox-group {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+  color: #ccddee;
+  font-size: 12px;
+}
+
+/* Tombol Sign Up Hijau */
+.btn-signup {
+  background-color: #00e054;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  font-weight: 900;
+  border-radius: 4px;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+.btn-signup:hover {
+  background-color: #00b344;
+}
+
+/*Sign in*/
+.signin-overlay {
+  position: absolute;
+  top: 0; 
+  right: 100px;
+  width: 800px;
+  background-color: rgba(20, 24, 28, 0.98); /* Gelap pekat ala Letterboxd */
+  padding-bottom: 15px;
+  padding-top: 5px;
+  border-radius: 4px;
+  /* Z-INDEX TINGGI agar menimpa Hero */
+  z-index: 2; 
+  
+  display: none; 
+  border-bottom: 1px solid #2c3440;
+}
+.signin-overlay.active {
+  display: block; 
+}
+
+.flex-signin {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end; /* Label di atas, input di bawah sejajar */
+  gap: 20px;
+}
+
+.close-x {
+  font-size: 1.2rem;
+}
+
+/* Styling Input agar mirip gambar */
+.input-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.input-box label {
+  color: #9ab;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.input-box a {
+  font-size: 14px;
+}
+
+.input-box input {
+  background-color: #2c3440;
+  border: 1px solid #445566;
+  color: white;
+  padding: 6px;
+  border-radius: 3px;
+  width: 160px;
+}
+
+/* Saat diklik (focus), background jadi putih seperti di gambar */
+.input-box input:focus {
+  background-color: #fff;
+  color: #000;
+}
+
+.remember-me {
+  display: flex;
+  gap: 15px;
+  margin: 6px 0;
+  /* align-items: center; */
+}
+
+.remember-me label {
+  line-height: 1.1;
+}
+
+#rem {
+  width: 20px;
+}
+
+.rem {
+  font-size: 1rem;
+}
+
+.btn-submit {
+  background-color: #00e054;
+  color: white;
+  border: none;
+  padding: 8px 25px;
+  font-weight: bold;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+@keyframes pulse-glow {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(0, 224, 84, 0.7);
+  }
+  70% {
+    transform: scale(1.05);
+    /* Cahaya meluas dan memudar */
+    box-shadow: 0 0 0 15px rgba(0, 224, 84, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(0, 224, 84, 0);
+  }
+}
+
+/* 2. Pastikan Ikon Kalender Punya Titik Tumpu di Tengah */
+.hover-calendar .feature-icon i {
+  display: inline-block; /* Wajib agar transform: rotate bekerja */
+  transform-origin: center; /* Titik putar di tengah ikon */
+  transition: color 0.3s ease; /* Transisi warna tetep halus */
+}
+
+.hover-calendar:hover .feature-icon i {
+  animation: shake-calendar 0.6s ease-out;
+}
+
+
+
+@keyframes shake-calendar {
+  0% { transform: rotate(0deg); }
+  15% { transform: rotate(-8deg); } /* Goyang kiri */
+  30% { transform: rotate(8deg); }  /* Goyang kanan */
+  45% { transform: rotate(-5deg); } /* Goyang kiri mengecil */
+  60% { transform: rotate(5deg); }  /* Goyang kanan mengecil */
+  75% { transform: rotate(-2deg); }
+  100% { transform: rotate(0deg); } /* Kembali normal */
+}

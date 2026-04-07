@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Swavy is a social platform for sharing your taste in music. Use it as a diary to record your thoughts on albums and tracks, or just to keep track of your listening history. Rate, review, and curate your music library. Follow friends to discover what they're spinning and build your ultimate music wishlist.">
+  <meta property="og:title" content="Swavy - Social Network for Music Lovers">
+  <meta property="og:description" content="Track, rate, and review your favorite albums and tracks. Connect with music lovers around the world.">
+  <meta property="og:image" content="https://swavy.com/logo-preview.jpg">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Montserrat:wght@700&family=Archivo+Black&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Lexend+Tera:wght@700&family=Outfit:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <title>Swavy • Social Song Discovery.</title>
+</head>
+<body>
+  <section class="hero-wrapper">
+    <header>
+      <div class="logo-hero">
+        <img src="/assets/swavylogo.png" alt="">
+        <h1>SWAVY</h1>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="">SIGN IN</a></li>
+          <li><a href="">CREATE ACCOUNT</a></li>
+          <li><a href="/pages/music.html">SONGS</a></li>
+          <li><a href="">LIST</a></li>
+          <li><a href="">MEMBERS</a></li>
+          <li><a href="">JOURNAL</a></li>
+          <li><a href="">SEARCH</a></li>
+        </ul>
+      </nav>
+      <div class="signin-overlay" id="signin-bar">
+        <div class="container flex-signin">
+          <span class="close-x" id="btn-close">&times;</span>
+          
+          <div class="input-box">
+            <label>Username</label>
+            <input type="text">
+          </div>
+
+          <div class="input-box">
+            <div class="label-row">
+              <label>Password</label>
+              <a href="#" class="forgot">Forgotten?</a>
+            </div>
+            <input type="password">
+          </div>
+
+          <div class="remember-me">
+            <input type="checkbox" id="rem">
+            <label for="rem"><span class="rem">Remember me</span></label>
+          </div>
+
+          <button class="btn-submit">SIGN IN</button>
+        </div>
+      </div>
+    </header>
+    
+    <div class="hero-content">
+      <h2>
+        Track albums you’ve heard. <br>
+        Save those you want to listen. <br>
+        Tell your friends what’s fire.
+      </h2>
+    </div>
+  </section>
+  <section class="start">
+    <button>Get started — it's free</button>
+    <p class="start-subtext">
+      The social network for music lovers. Also available on
+      <i class="fa-brands fa-apple"></i> 
+      <i class="fa-brands fa-android"></i>
+    </p>
+  </section>
+  <section class="poster-section">
+    <div class="container">
+      <div class="poster-grid">
+        <div class="poster-item">
+          <img src="/assets/137_ Tyler, The Creator - Flower Boy ▪️ Rating….jpg" alt="Album Title 1">
+        </div>
+        <div class="poster-item">
+          <img src="/assets/Bruno Mars - Doo-Wops & Hooligans (CD) - Walmart_com.jpg" alt="Album Title 2">
+        </div>
+        <div class="poster-item">
+          <img src="/assets/Harry Styles - Harry’s House (2022).jpg" alt="Album Title 3">
+        </div>
+        <div class="poster-item">
+          <img src="/assets/I Thought I Saw Your Face Today.jpg" alt="Album Title 4">
+        </div>
+        <div class="poster-item">
+          <img src="/assets/Make your Internet Bedroom – Housewarming.jpg" alt="Album Title 5">
+        </div>
+        <div class="poster-item">
+          <img src="/assets/NEVER ENOUGH.jpg" alt="Album Title 6">
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="features">
+    <div class="container">
+      <h3 class="section-title">SWAVY LETS YOU...</h3>
+      <div class="features-grid">
+        <div class="feature-item" style="--hover-color: #00e054;">
+          <div class="feature-icon">
+            <i class="fa-regular fa-eye"></i>
+          </div>
+          <div class="feature-text">
+            <p>Keep track of every album you’ve ever heard (or just start from the day you join)</p>
+          </div>
+        </div>
+        <div class="feature-item" style="--hover-color: #ff4d4d;">
+          <div class="feature-icon">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+          <div class="feature-text">
+            <p>Show some love for your favorite albums, tracks, and reviews with a 'like'.</p>
+          </div>
+        </div>
+        <div class="feature-item" style="--hover-color: #E5D392;">
+          <div class="feature-icon">
+            <i class="fa-solid fa-align-left"></i>
+          </div>
+          <div class="feature-text">
+            <p>Write and share reviews, and follow friends and other members to read theirs.</p>
+          </div>
+        </div>
+        <div class="feature-item" style="--hover-color: #101010;">
+          <div class="feature-icon">
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div class="feature-text">
+            <p>Rate each album on a five-star scale to record and share your reaction.</p>
+          </div>
+        </div>
+        <div class="feature-item hover-calendar" style="--hover-color: #ca76bd;" >
+          <div class="feature-icon">
+            <i class="fa-regular fa-calendar-days"></i>
+          </div>
+          <div class="feature-text">
+            <p>Keep a diary of your music listening and upgrade to Pro for comprehensive stats.</p>
+          </div>
+        </div>
+        <div class="feature-item" style="--hover-color: #2f56b2;">
+          <div class="feature-icon">
+            <i class="fa-solid fa-table-cells-large"></i>
+          </div>
+          <div class="feature-text">
+            <p>Compile and share lists of records on any topic and keep a watchlist of music to hear.</p>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+  <section class="just-reviewed">
+    <div class="container">
+      <div class="reviewed-header">
+        <span class="label">JUST REVIEWED...</span>
+        <span class="count">3,443,070,180 music heard</span>
+      </div>
+    
+      <div class="poster-strip">
+        <div class="mini-poster"><img src="/assets/I Thought I Saw Your Face Today.jpg"></div>
+        <div class="mini-poster"><img src="/assets/Boy Pablo - Soy Pablo - Vinyl - Walmart_com.jpg"></div>
+        <div class="mini-poster"><img src="/assets/Call Me by Your Name (Original Motion Picture Soundtrack) - Walmart_com.jpg"></div>
+        <div class="mini-poster"><img src="/assets/daniel caesar _freudian_ album.jpg"></div>
+        <div class="mini-poster"><img src="/assets/Frank Ocean releases long-awaited album, Blond.jpg"></div>
+        <div class="mini-poster"><img src="/assets/Hipgnosis, Darkside of the Moon (1973).jpg"></div>
+        <div class="mini-poster"><img src="/assets/I Love You So.jpg"></div>
+        <div class="mini-poster"><img src="/assets/Joji Ballads.jpg"></div>
+        <div class="mini-poster"><img src="/assets/Make your Internet Bedroom – Housewarming.jpg"></div>
+        <div class="mini-poster"><img src="/assets/ocean eyes.jpg"></div>
+        <div class="mini-poster"><img src="/assets/NEVER ENOUGH.jpg"></div>
+        <div class="mini-poster"><img src="/assets/Single Serving_ Lord Huron - The Night We Met - Turntable Kitchen.jpg"></div>
+      
+      </div>
+      <div class="poster-headline">
+        <h2 class="cta-main">
+          Write and share reviews. Compile your own lists. Share your life in music.
+        </h2>
+        <p class="cta-sub">
+          Below are some popular reviews and lists from this week. 
+          <a href="#" class="cta-link">Sign up</a> to create your own.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="container main-content-split">
+  
+    <section class="reviews-section">
+      <div class="section-header">
+        <span>POPULAR REVIEWS THIS WEEK</span>
+        <a href="#">MORE</a>
+      </div>
+
+      <div class="review-card">
+        <img src="/assets/Bruno Mars - Doo-Wops & Hooligans (CD) - Walmart_com.jpg" class="poster-small">
+        <div class="review-info">
+          <h3>When I Was Your Man <span class="year">2012</span></h3>
+          <div class="user-meta">
+            <img src="/assets/Joji Ballads.jpg" class="avatar">
+            <span>Starstruck780</span>
+            <span class="stars">★★★★★</span>
+          </div>
+          <p class="review-text">“When I Was Your Man” is a song by American singer-songwriter Bruno Mars, from his second studio album Unorthodox Jukebox (2012).</p>
+          <div class="likes"><i class="fa-solid fa-heart"></i> 11,973 likes</div>
+        </div>
+      </div>
+      <div class="review-card">
+        <img src="/assets/Bruno Mars - Doo-Wops & Hooligans (CD) - Walmart_com.jpg" class="poster-small">
+        <div class="review-info">
+          <h3>When I Was Your Man <span class="year">2012</span></h3>
+          <div class="user-meta">
+            <img src="/assets/Joji Ballads.jpg" class="avatar">
+            <span>Starstruck780</span>
+            <span class="stars">★★★★★</span>
+          </div>
+          <p class="review-text">“When I Was Your Man” is a song by American singer-songwriter Bruno Mars, from his second studio album Unorthodox Jukebox (2012).</p>
+          <div class="likes"><i class="fa-solid fa-heart"></i> 11,973 likes</div>
+        </div>
+      </div>
+      <div class="review-card">
+        <img src="/assets/Bruno Mars - Doo-Wops & Hooligans (CD) - Walmart_com.jpg" class="poster-small">
+        <div class="review-info">
+          <h3>When I Was Your Man <span class="year">2012</span></h3>
+          <div class="user-meta">
+            <img src="/assets/Joji Ballads.jpg" class="avatar">
+            <span>Starstruck780</span>
+            <span class="stars">★★★★★</span>
+          </div>
+          <p class="review-text">“When I Was Your Man” is a song by American singer-songwriter Bruno Mars, from his second studio album Unorthodox Jukebox (2012).</p>
+          <div class="likes"><i class="fa-solid fa-heart"></i> 11,973 likes</div>
+        </div>
+      </div>
+      <div class="review-card">
+        <img src="/assets/Bruno Mars - Doo-Wops & Hooligans (CD) - Walmart_com.jpg" class="poster-small">
+        <div class="review-info">
+          <h3>When I Was Your Man <span class="year">2012</span></h3>
+          <div class="user-meta">
+            <img src="/assets/Joji Ballads.jpg" class="avatar">
+            <span>Starstruck780</span>
+            <span class="stars">★★★★★</span>
+          </div>
+          <p class="review-text">“When I Was Your Man” is a song by American singer-songwriter Bruno Mars, from his second studio album Unorthodox Jukebox (2012).</p>
+          <div class="likes"><i class="fa-solid fa-heart"></i> 11,973 likes</div>
+        </div>
+      </div>
+      <div class="review-card">
+        <img src="/assets/Bruno Mars - Doo-Wops & Hooligans (CD) - Walmart_com.jpg" class="poster-small">
+        <div class="review-info">
+          <h3>When I Was Your Man <span class="year">2012</span></h3>
+          <div class="user-meta">
+            <img src="/assets/Joji Ballads.jpg" class="avatar">
+            <span>Starstruck780</span>
+            <span class="stars">★★★★★</span>
+          </div>
+          <p class="review-text">“When I Was Your Man” is a song by American singer-songwriter Bruno Mars, from his second studio album Unorthodox Jukebox (2012).</p>
+          <div class="likes"><i class="fa-solid fa-heart"></i> 11,973 likes</div>
+        </div>
+      </div>
+      <div class="review-card">
+        <img src="/assets/Bruno Mars - Doo-Wops & Hooligans (CD) - Walmart_com.jpg" class="poster-small">
+        <div class="review-info">
+          <h3>When I Was Your Man <span class="year">2012</span></h3>
+          <div class="user-meta">
+            <img src="/assets/Joji Ballads.jpg" class="avatar">
+            <span>Starstruck780</span>
+            <span class="stars">★★★★★</span>
+          </div>
+          <p class="review-text">“When I Was Your Man” is a song by American singer-songwriter Bruno Mars, from his second studio album Unorthodox Jukebox (2012).</p>
+          <div class="likes"><i class="fa-solid fa-heart"></i> 11,973 likes</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lists-section">
+      <div class="section-header">
+        <span>POPULAR LISTS</span>
+        <a href="#">MORE</a>
+      </div>
+
+      <div class="lists-card">
+        <img src="/assets/I Thought I Saw Your Face Today.jpg" alt="">
+        <h4 class="source-list-title">Top 250 Musics by Paw</h4>
+        <div class="source-list">
+          <img src="/assets/Joji Ballads.jpg" alt="">
+          <span>
+            <p class="source-list-author">Offical List</p>
+            <div class="stats-bar">
+              <span class="stat-item">250 music</span>
+              
+              <span class="stat-item">
+                <i class="fa-solid fa-heart"></i> 5.6K
+              </span>
+              
+              <span class="stat-item">
+                <i class="fa-solid fa-comment"></i> 70
+              </span>
+            </div>
+          </span>
+        </div>
+      </div>
+      <div class="lists-card">
+        <img src="/assets/I Thought I Saw Your Face Today.jpg" alt="">
+        <h4 class="source-list-title">Top 250 Musics by Paw</h4>
+        <div class="source-list">
+          <img src="/assets/Joji Ballads.jpg" alt="">
+          <span>
+            <p class="source-list-author">Offical List</p>
+            <div class="stats-bar">
+              <span class="stat-item">250 music</span>
+              
+              <span class="stat-item">
+                <i class="fa-solid fa-heart"></i> 5.6K
+              </span>
+              
+              <span class="stat-item">
+                <i class="fa-solid fa-comment"></i> 70
+              </span>
+            </div>
+          </span>
+        </div>
+      </div>
+      <div class="lists-card">
+        <img src="/assets/I Thought I Saw Your Face Today.jpg" alt="">
+        <h4 class="source-list-title">Top 250 Musics by Paw</h4>
+        <div class="source-list">
+          <img src="/assets/Joji Ballads.jpg" alt="">
+          <span>
+            <p class="source-list-author">Offical List</p>
+            <div class="stats-bar">
+              <span class="stat-item">250 music</span>
+              
+              <span class="stat-item">
+                <i class="fa-solid fa-heart"></i> 5.6K
+              </span>
+              
+              <span class="stat-item">
+                <i class="fa-solid fa-comment"></i> 70
+              </span>
+            </div>
+          </span>
+        </div>
+      </div>
+
+      <section class="reviewers-list">
+        <div class="section-header-review">
+          <span class="title">POPULAR REVIEWERS</span>
+          <a href="#" class="more-link">MORE</a>
+        </div>
+
+        <div class="reviewer-item">
+          <img src="/assets/137_ Tyler, The Creator - Flower Boy ▪️ Rating….jpg" class="avatar" alt="User">
+          <div class="reviewer-info">
+            <h4 class="username">James (Schaffrillas)</h4>
+            <p class="stats">1,443 music, 1,336 reviews</p>
+          </div>
+        </div>
+
+        <div class="reviewer-item">
+          <img src="/assets/137_ Tyler, The Creator - Flower Boy ▪️ Rating….jpg" class="avatar" alt="User">
+          <div class="reviewer-info">
+            <h4 class="username">Karsten</h4>
+            <p class="stats">2,500 music, 1,643 reviews</p>
+          </div>
+        </div>
+        <div class="reviewer-item">
+          <img src="/assets/137_ Tyler, The Creator - Flower Boy ▪️ Rating….jpg" class="avatar" alt="User">
+          <div class="reviewer-info">
+            <h4 class="username">Karsten</h4>
+            <p class="stats">2,500 music, 1,643 reviews</p>
+          </div>
+        </div>
+        <div class="reviewer-item">
+          <img src="/assets/137_ Tyler, The Creator - Flower Boy ▪️ Rating….jpg" class="avatar" alt="User">
+          <div class="reviewer-info">
+            <h4 class="username">Karsten</h4>
+            <p class="stats">2,500 music, 1,643 reviews</p>
+          </div>
+        </div>
+      </section>
+    </section>
+  </section>
+  <footer class="main-footer">
+    <div class="container">
+      
+      <div class="footer-top">
+        <nav class="footer-nav">
+          <a href="#">About</a>
+          <a href="#">Pro</a>
+          <a href="#">News</a>
+          <a href="#">Apps</a>
+          <a href="#">Help</a>
+          <a href="#">Contact</a>
+        </nav>
+        
+        <div class="footer-social">
+          <i class="fa-brands fa-instagram"></i>
+          <i class="fa-brands fa-twitter"></i>
+          <i class="fa-brands fa-facebook"></i>
+          <i class="fa-brands fa-youtube"></i>
+          <i class="fa-brands fa-tiktok"></i>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; Swavy Limited. Made by fans. Music data from <a href="#">Spotify API</a>.</p>
+      </div>
+
+    </div>
+  </footer>
+  <div class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>JOIN SWAVY</h3>
+        <span class="close-btn">&times;</span>
+      </div>
+
+      <form class="auth-form">
+        <div class="input-group">
+          <label>Email address</label>
+          <input type="email">
+        </div>
+
+        <div class="input-group">
+          <label>Username</label>
+          <input type="text">
+        </div>
+
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password">
+        </div>
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="terms">
+          <label for="terms">I'm at least 16 years old and accept the <span>Terms of Use.</span></label>
+        </div>
+
+        <button type="submit" class="btn-signup">SIGN UP</button>
+      </form>
+    </div>
+  </div>
+  <!-- <footer class="site-footer">
+    <div class="footer-content">
+        <nav class="footer-nav">
+            <a href="/about">About</a>
+            <a href="/pro">Swavy Pro</a>
+            <a href="/apps">Apps</a>
+            <a href="/contact">Contact</a>
+        </nav>
+        <div class="footer-social">
+            <p>Follow Swavy on Instagram & X</p>
+        </div>
+        <p class="copyright">&copy; 2026 Swavy. Made by music lovers for music lovers.</p>
+    </div>
+  </footer> -->
+  <!-- <script type="module" src=""></script> -->
+  <script>
+    const signInBtn = document.querySelector('nav ul li a'); // Sesuaikan selectornya
+    const signInBar = document.getElementById('signin-bar');
+
+    signInBtn.onclick = (e) => {
+        e.preventDefault();
+        // Gunakan block agar position absolute bekerja sempurna
+        signInBar.style.display = "block"; 
+    }
+  </script>
+</body>
+</html>
